@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="icons/icon128.png" alt="ASTRO" width="96" height="96" />
+</p>
+
 # ASTRO for YouTube Shorts
 
 **Auto-Scroll & Playback Controller for YouTube Shorts**
@@ -152,7 +156,7 @@ Full privacy policy: [PRIVACY_POLICY.md](PRIVACY_POLICY.md)
 
 ## License
 
-This project is provided as-is for personal use. All source code is fully readable and can be inspected directly.
+This project is licensed under the [MIT License](LICENSE).
 
 ---
 
