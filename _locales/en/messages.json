@@ -1,0 +1,182 @@
+{
+  "appName": {
+    "message": "ASTRO for YouTube Shorts: Auto-Scroll & Control"
+  },
+  "appDescription": {
+    "message": "Take control of YouTube Shorts with auto-next,auto-scroll, speed presets, skip/rewind, focus tools, pip and immersive mode."
+  },
+  "cmdTogglePlayPause": {
+    "message": "Toggle play or pause"
+  },
+  "cmdNext": {
+    "message": "Go to next Short"
+  },
+  "cmdPrev": {
+    "message": "Go to previous Short"
+  },
+  "cmdSpeedUp": {
+    "message": "Increase playback speed"
+  },
+  "cmdSpeedDown": {
+    "message": "Decrease playback speed"
+  },
+  "popupTitle": {
+    "message": "ASTRO"
+  },
+  "popupTagline": {
+    "message": "Shorts controller for YouTube"
+  },
+  "sectionCore": {
+    "message": "Core"
+  },
+  "sectionAdvanced": {
+    "message": "Advanced Controls"
+  },
+  "sectionProfiles": {
+    "message": "Profiles"
+  },
+  "sectionScope": {
+    "message": "Scope"
+  },
+  "sectionAnalytics": {
+    "message": "Analytics"
+  },
+  "sectionDiagnostics": {
+    "message": "Diagnostics"
+  },
+  "shortsControllerTitle": {
+    "message": "Shorts Controller"
+  },
+  "shortsControllerDesc": {
+    "message": "Show floating controls on supported pages"
+  },
+  "autoNextTitle": {
+    "message": "Auto-Next"
+  },
+  "autoNextDesc": {
+    "message": "Automatically open the next Short"
+  },
+  "hideSidebarTitle": {
+    "message": "Hide Sidebar"
+  },
+  "hideSidebarDesc": {
+    "message": "Reduce distractions"
+  },
+  "hideNavbarTitle": {
+    "message": "Hide Navbar"
+  },
+  "hideNavbarDesc": {
+    "message": "Use more vertical space"
+  },
+  "resilienceModeTitle": {
+    "message": "Resilience Mode"
+  },
+  "resilienceModeDesc": {
+    "message": "Use fallback selectors when YouTube layout changes"
+  },
+  "accessibilityModeTitle": {
+    "message": "Accessibility Mode"
+  },
+  "accessibilityModeDesc": {
+    "message": "Larger controls, high contrast, stronger focus rings, reduced motion"
+  },
+  "immersiveModeTitle": {
+    "message": "Immersive Mode"
+  },
+  "immersiveModeDesc": {
+    "message": "Blurred mirrored video background for a cinematic experience"
+  },
+  "autoNextDelayLabel": {
+    "message": "Auto-Next Delay (seconds)"
+  },
+  "skipSecondsLabel": {
+    "message": "Skip / Rewind Seconds"
+  },
+  "speedPresetLabel": {
+    "message": "Speed Presets"
+  },
+  "profileFocus": {
+    "message": "Focus"
+  },
+  "profileBinge": {
+    "message": "Binge"
+  },
+  "profileCleanUi": {
+    "message": "Clean UI"
+  },
+  "siteModeLabel": {
+    "message": "Where controller runs"
+  },
+  "siteModeShorts": {
+    "message": "Shorts only"
+  },
+  "siteModeAll": {
+    "message": "All YouTube videos"
+  },
+  "channelExclusionsLabel": {
+    "message": "Excluded channels (one per line, @handle or channel id)"
+  },
+  "saveExclusions": {
+    "message": "Save Exclusions"
+  },
+  "refreshStats": {
+    "message": "Refresh"
+  },
+  "shortsWatched": {
+    "message": "Shorts watched"
+  },
+  "avgSpeed": {
+    "message": "Average speed"
+  },
+  "sessionDuration": {
+    "message": "Session length"
+  },
+  "diagStatus": {
+    "message": "Status"
+  },
+  "diagPrimary": {
+    "message": "Primary selector"
+  },
+  "diagFallback": {
+    "message": "Fallback selector"
+  },
+  "diagError": {
+    "message": "Last error"
+  },
+  "diagUpdated": {
+    "message": "Updated"
+  },
+  "diagUnavailable": {
+    "message": "Diagnostics unavailable on this tab"
+  },
+  "shortcutHint": {
+    "message": "Shortcuts: Alt+Shift+P / J / K / H / L"
+  },
+  "statusHealthy": {
+    "message": "Healthy"
+  },
+  "statusFallback": {
+    "message": "Fallback active"
+  },
+  "statusBroken": {
+    "message": "Needs attention"
+  },
+  "btnOpenShorts": {
+    "message": "Open Shorts"
+  },
+  "popupFooter": {
+    "message": "ASTRO Shorts Controller"
+  },
+  "notAffiliatedNotice": {
+    "message": "Not affiliated with YouTube or Google."
+  },
+  "ariaToggle": {
+    "message": "Toggle setting"
+  },
+  "ariaSlider": {
+    "message": "Adjust value"
+  },
+  "ariaTextInput": {
+    "message": "Input field"
+  }
+}

@@ -1,0 +1,14 @@
+# macOS
+.DS_Store
+
+# Zip packages
+*.zip
+
+# Editor / IDE
+.vscode/
+.idea/
+
+# Gemini
+.gemini/
+
+assets/

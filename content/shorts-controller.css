@@ -1,0 +1,1130 @@
+/* ==========================================
+   ASTRO for YouTube™ — Shorts Auto Scroll & Controller CSS
+   Floating glassmorphism controller UI
+   Positioned next to video, draggable
+   ========================================== */
+
+/* ---- Hide YouTube native Shorts nav when sidebar is hidden ---- */
+html.astra-hide-sidebar #navigation-button-up,
+html.astra-hide-sidebar #navigation-button-down,
+html.astra-hide-sidebar ytd-shorts .navigation-container,
+html.astra-hide-sidebar ytd-shorts .reel-video-in-sequence-thumbnail {
+    display: none !important;
+}
+
+/* ---- Hide native Shorts progress bar when ASTRO controller is active ---- */
+ytd-reel-video-renderer .ytd-shorts-player-controls,
+ytd-reel-video-renderer ytd-shorts-player-controls,
+ytd-reel-video-renderer .progress-bar-line,
+ytd-shorts .YtShortsPlayerControlsProgress {
+    display: none !important;
+}
+
+/* ---- Controller Container ---- */
+#astra-shorts-controller {
+    position: fixed;
+    z-index: 99999;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 4px;
+    padding: 6px 4px 10px 4px;
+    border-radius: 14px;
+    background: rgba(15, 15, 15, 0.78);
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    box-shadow:
+        0 4px 24px rgba(0, 0, 0, 0.45),
+        0 0 0 1px rgba(255, 255, 255, 0.03),
+        inset 0 1px 0 rgba(255, 255, 255, 0.05);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.25s ease, transform 0.25s ease, background 0.25s ease;
+    font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif;
+    left: 50%;
+    transform: translateX(-50%);
+    overflow: visible;
+    cursor: default;
+}
+
+/* ---- Drag Handles ---- */
+#astra-shorts-controller .astra-drag-handle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 10px;
+    height: 28px;
+    color: rgba(255, 255, 255, 0.3);
+    cursor: grab;
+    flex-shrink: 0;
+    transition: color 0.2s ease, transform 0.15s ease;
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+#astra-shorts-controller .astra-drag-handle:hover {
+    color: rgba(255, 255, 255, 0.6);
+    transform: scaleY(1.1);
+}
+
+#astra-shorts-controller .astra-drag-handle:active {
+    cursor: grabbing;
+    color: rgba(255, 255, 255, 0.7);
+}
+
+#astra-shorts-controller .astra-drag-handle svg {
+    width: 6px;
+    height: 20px;
+    fill: currentColor;
+}
+
+/* ---- ASTRO Logo Badge ---- */
+#astra-shorts-controller .astra-logo-badge {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 22px;
+    height: 22px;
+    border-radius: 6px;
+    flex-shrink: 0;
+    cursor: default;
+    transition: all 0.25s ease;
+    margin: 0 1px;
+}
+
+#astra-shorts-controller .astra-logo-badge img {
+    width: 18px;
+    height: 18px;
+    border-radius: 4px;
+    object-fit: contain;
+    filter: drop-shadow(0 0 3px rgba(255, 68, 102, 0.3));
+    transition: filter 0.25s ease, transform 0.2s ease;
+}
+
+#astra-shorts-controller .astra-logo-badge:hover img {
+    filter: drop-shadow(0 0 8px rgba(255, 68, 102, 0.6)) drop-shadow(0 0 16px rgba(100, 140, 255, 0.3));
+    transform: scale(1.1);
+}
+
+/* Logo badge tooltip — same style as button tooltips */
+#astra-shorts-controller .astra-logo-badge::after {
+    content: attr(data-tooltip);
+    position: absolute;
+    bottom: calc(100% + 8px);
+    left: 50%;
+    transform: translateX(-50%) translateY(4px);
+    background: rgba(20, 20, 20, 0.95);
+    color: #ddd;
+    padding: 5px 10px;
+    border-radius: 8px;
+    font-size: 11px;
+    font-weight: 500;
+    white-space: nowrap;
+    opacity: 0;
+    pointer-events: none;
+    transition: all 0.2s ease;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(10px);
+}
+
+#astra-shorts-controller .astra-logo-badge:hover::after {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+}
+
+#astra-shorts-controller.astra-visible {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+#astra-shorts-controller.astra-idle {
+    opacity: 0.3;
+}
+
+#astra-shorts-controller.astra-idle:hover,
+#astra-shorts-controller.astra-idle:focus-within {
+    opacity: 1;
+}
+
+/* More visible controller in immersive mode */
+html.astra-immersive #astra-shorts-controller.astra-idle {
+    opacity: 0.6;
+}
+
+#astra-shorts-controller.astra-dragging {
+    opacity: 0.85;
+    cursor: grabbing !important;
+    transition: none;
+}
+
+
+/* ---- Buttons ---- */
+#astra-shorts-controller .astra-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    border: none;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.06);
+    color: #e0e0e0;
+    cursor: pointer;
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    outline: none;
+    -webkit-tap-highlight-color: transparent;
+    flex-shrink: 0;
+}
+
+#astra-shorts-controller .astra-btn:focus-visible,
+#astra-shorts-controller .astra-speed-option:focus-visible {
+    outline: 2px solid rgba(255, 68, 102, 0.9);
+    outline-offset: 2px;
+}
+
+#astra-shorts-controller .astra-btn:hover {
+    background: rgba(255, 255, 255, 0.12);
+    color: #ffffff;
+    transform: scale(1.08);
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.3);
+}
+
+#astra-shorts-controller .astra-btn:active {
+    transform: scale(0.95);
+    background: rgba(255, 255, 255, 0.08);
+}
+
+#astra-shorts-controller .astra-btn svg {
+    width: 16px;
+    height: 16px;
+    fill: currentColor;
+    flex-shrink: 0;
+}
+
+#astra-shorts-controller .astra-btn.astra-btn-primary {
+    width: 38px;
+    height: 38px;
+    border-radius: 12px;
+}
+
+#astra-shorts-controller .astra-btn .astra-btn-icon {
+    position: relative;
+    z-index: 2;
+}
+
+
+
+
+/* ---- Auto-Next Countdown Glow on Next Button ---- */
+#astra-shorts-controller .astra-btn.astra-next-counting {
+    background: linear-gradient(135deg, rgba(255, 8, 68, 0.25), rgba(255, 68, 102, 0.15));
+    border: 1px solid rgba(255, 59, 84, 0.5);
+    box-shadow: 0 0 12px rgba(255, 59, 84, 0.3), inset 0 0 6px rgba(255, 59, 84, 0.1);
+    animation: astra-next-glow-pulse 1.2s ease-in-out infinite;
+}
+
+@keyframes astra-next-glow-pulse {
+
+    0%,
+    100% {
+        box-shadow: 0 0 8px rgba(255, 59, 84, 0.25), inset 0 0 4px rgba(255, 59, 84, 0.08);
+        border-color: rgba(255, 59, 84, 0.4);
+    }
+
+    50% {
+        box-shadow: 0 0 18px rgba(255, 59, 84, 0.5), 0 0 0 3px rgba(255, 59, 84, 0.08), inset 0 0 10px rgba(255, 59, 84, 0.15);
+        border-color: rgba(255, 59, 84, 0.7);
+    }
+}
+
+#astra-shorts-controller .astra-btn>svg:not(.astra-progress-ring),
+#astra-shorts-controller .astra-btn .astra-speed-label,
+#astra-shorts-controller .astra-btn .astra-btn-icon {
+    position: relative;
+    z-index: 2;
+}
+
+/* Tooltip — appears above each button */
+#astra-shorts-controller .astra-btn::after {
+    content: attr(data-tooltip);
+    position: absolute;
+    bottom: calc(100% + 8px);
+    left: 50%;
+    transform: translateX(-50%) translateY(4px);
+    background: rgba(20, 20, 20, 0.95);
+    color: #ddd;
+    padding: 5px 10px;
+    border-radius: 8px;
+    font-size: 11px;
+    font-weight: 500;
+    white-space: nowrap;
+    opacity: 0;
+    pointer-events: none;
+    transition: all 0.2s ease;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(10px);
+}
+
+#astra-shorts-controller .astra-btn:hover::after {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+}
+
+/* ---- Divider ---- */
+#astra-shorts-controller .astra-divider {
+    width: 1px;
+    height: 22px;
+    background: rgba(255, 255, 255, 0.10);
+    margin: 0 3px;
+    border: none;
+    flex-shrink: 0;
+}
+
+/* ---- Active / Toggle State ---- */
+#astra-shorts-controller .astra-btn.astra-active {
+    background: linear-gradient(135deg, rgba(255, 8, 68, 0.3), rgba(255, 68, 102, 0.2));
+    color: #FF4466;
+    border: 1px solid rgba(255, 8, 68, 0.2);
+    box-shadow: 0 0 16px rgba(255, 8, 68, 0.15);
+}
+
+#astra-shorts-controller .astra-btn.astra-active:hover {
+    background: linear-gradient(135deg, rgba(255, 8, 68, 0.4), rgba(255, 68, 102, 0.3));
+    box-shadow: 0 0 20px rgba(255, 8, 68, 0.25);
+}
+
+/* ---- Speed Button + Hover Flyout ---- */
+#astra-shorts-controller .astra-speed-wrap {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+#astra-shorts-controller .astra-speed-btn {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+    width: 38px;
+    height: 30px;
+    border-radius: 8px;
+}
+
+#astra-shorts-controller .astra-speed-btn .astra-speed-label {
+    font-size: 11px;
+    font-weight: 700;
+    color: inherit;
+}
+
+/* Flyout — hidden by default, pops up on hover */
+#astra-shorts-controller .astra-speed-flyout {
+    position: absolute;
+    bottom: calc(100% + 8px);
+    left: 50%;
+    transform: translateX(-50%) translateY(6px);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    padding: 10px 8px;
+    background: rgba(15, 15, 15, 0.92);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 12px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s ease, transform 0.2s ease;
+    z-index: 100000;
+}
+
+#astra-shorts-controller .astra-speed-wrap:hover .astra-speed-flyout {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translateX(-50%) translateY(0);
+}
+
+/* Invisible bridge to keep hover active between button and flyout */
+#astra-shorts-controller .astra-speed-flyout::before {
+    content: '';
+    position: absolute;
+    bottom: -12px;
+    left: 0;
+    width: 100%;
+    height: 12px;
+}
+
+#astra-shorts-controller .astra-speed-value {
+    font-size: 11px;
+    font-weight: 700;
+    color: #fff;
+    letter-spacing: 0.3px;
+    text-align: center;
+    min-width: 32px;
+}
+
+#astra-shorts-controller .astra-speed-min {
+    font-size: 9px;
+    font-weight: 600;
+    color: rgba(255, 255, 255, 0.35);
+    text-align: center;
+}
+
+#astra-shorts-controller .astra-speed-slider {
+    writing-mode: vertical-lr;
+    direction: rtl;
+    -webkit-appearance: none;
+    appearance: none;
+    width: 28px;
+    height: 100px;
+    background: transparent;
+    cursor: pointer;
+    outline: none;
+}
+
+/* Track */
+#astra-shorts-controller .astra-speed-slider::-webkit-slider-runnable-track {
+    width: 4px;
+    height: 100%;
+    background: rgba(255, 255, 255, 0.12);
+    border-radius: 4px;
+}
+
+#astra-shorts-controller .astra-speed-slider::-moz-range-track {
+    width: 4px;
+    height: 100%;
+    background: rgba(255, 255, 255, 0.12);
+    border-radius: 4px;
+    border: none;
+}
+
+/* Thumb */
+#astra-shorts-controller .astra-speed-slider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #FF0844, #FF4466);
+    box-shadow: 0 0 8px rgba(255, 8, 68, 0.4);
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    margin-left: -5px;
+    cursor: grab;
+    transition: box-shadow 0.2s ease, transform 0.15s ease;
+}
+
+#astra-shorts-controller .astra-speed-slider::-moz-range-thumb {
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #FF0844, #FF4466);
+    box-shadow: 0 0 8px rgba(255, 8, 68, 0.4);
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    cursor: grab;
+}
+
+#astra-shorts-controller .astra-speed-slider::-webkit-slider-thumb:hover {
+    transform: scale(1.2);
+    box-shadow: 0 0 14px rgba(255, 8, 68, 0.6);
+}
+
+#astra-shorts-controller .astra-speed-slider:active::-webkit-slider-thumb {
+    cursor: grabbing;
+    transform: scale(1.15);
+}
+
+#astra-shorts-controller .astra-speed-btn.astra-boosting {
+    background: linear-gradient(135deg, rgba(70, 167, 255, 0.42), rgba(79, 102, 255, 0.3));
+    border: 1px solid rgba(93, 164, 255, 0.6);
+    box-shadow: 0 0 16px rgba(86, 157, 255, 0.35);
+}
+
+/* ---- Volume Button + Hover Flyout ---- */
+#astra-shorts-controller .astra-volume-wrap {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Flyout — hidden by default, pops up on hover */
+#astra-shorts-controller .astra-volume-flyout {
+    position: absolute;
+    bottom: calc(100% + 8px);
+    left: 50%;
+    transform: translateX(-50%) translateY(6px);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    padding: 10px 8px;
+    background: rgba(15, 15, 15, 0.92);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 12px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s ease, transform 0.2s ease;
+    z-index: 100000;
+}
+
+#astra-shorts-controller .astra-volume-wrap:hover .astra-volume-flyout {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translateX(-50%) translateY(0);
+}
+
+/* Invisible bridge to keep hover active between button and flyout */
+#astra-shorts-controller .astra-volume-flyout::before {
+    content: '';
+    position: absolute;
+    bottom: -12px;
+    left: 0;
+    width: 100%;
+    height: 12px;
+}
+
+#astra-shorts-controller .astra-volume-value {
+    font-size: 11px;
+    font-weight: 700;
+    color: #fff;
+    letter-spacing: 0.3px;
+    text-align: center;
+    min-width: 32px;
+}
+
+#astra-shorts-controller .astra-volume-min {
+    font-size: 9px;
+    font-weight: 600;
+    color: rgba(255, 255, 255, 0.35);
+    text-align: center;
+}
+
+#astra-shorts-controller .astra-volume-slider {
+    writing-mode: vertical-lr;
+    direction: rtl;
+    -webkit-appearance: none;
+    appearance: none;
+    width: 28px;
+    height: 100px;
+    background: transparent;
+    cursor: pointer;
+    outline: none;
+}
+
+/* Track */
+#astra-shorts-controller .astra-volume-slider::-webkit-slider-runnable-track {
+    width: 4px;
+    height: 100%;
+    background: rgba(255, 255, 255, 0.12);
+    border-radius: 4px;
+}
+
+#astra-shorts-controller .astra-volume-slider::-moz-range-track {
+    width: 4px;
+    height: 100%;
+    background: rgba(255, 255, 255, 0.12);
+    border-radius: 4px;
+    border: none;
+}
+
+/* Thumb */
+#astra-shorts-controller .astra-volume-slider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #FF0844, #FF4466);
+    box-shadow: 0 0 8px rgba(255, 8, 68, 0.4);
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    margin-left: -5px;
+    cursor: grab;
+    transition: box-shadow 0.2s ease, transform 0.15s ease;
+}
+
+#astra-shorts-controller .astra-volume-slider::-moz-range-thumb {
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #FF0844, #FF4466);
+    box-shadow: 0 0 8px rgba(255, 8, 68, 0.4);
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    cursor: grab;
+}
+
+#astra-shorts-controller .astra-volume-slider::-webkit-slider-thumb:hover {
+    transform: scale(1.2);
+    box-shadow: 0 0 14px rgba(255, 8, 68, 0.6);
+}
+
+#astra-shorts-controller .astra-volume-slider:active::-webkit-slider-thumb {
+    cursor: grabbing;
+    transform: scale(1.15);
+}
+
+/* Suppress default tooltip on volume button when flyout is hovered */
+#astra-shorts-controller .astra-volume-wrap:hover .astra-btn::after {
+    opacity: 0 !important;
+}
+
+/* ---- Auto-Next Countdown Badge ---- */
+#astra-shorts-controller .astra-countdown {
+    position: absolute;
+    top: -4px;
+    right: -4px;
+    z-index: 3;
+    min-width: 18px;
+    height: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #FF0844, #FF4466);
+    color: white;
+    font-size: 9px;
+    font-weight: 700;
+    border-radius: 9px;
+    padding: 0 4px;
+    box-shadow: 0 2px 8px rgba(255, 8, 68, 0.4);
+    opacity: 0;
+    transform: scale(0.5);
+    transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+#astra-shorts-controller .astra-countdown.astra-counting {
+    opacity: 1;
+    transform: scale(1);
+}
+
+/* ---- Pulse animation for auto-next ---- */
+@keyframes astra-pulse {
+
+    0%,
+    100% {
+        box-shadow: 0 0 0 0 rgba(255, 8, 68, 0.4);
+    }
+
+    50% {
+        box-shadow: 0 0 0 6px rgba(255, 8, 68, 0);
+    }
+}
+
+#astra-shorts-controller .astra-btn.astra-pulsing {
+    animation: astra-pulse 1.5s infinite;
+}
+
+/* ---- Auto-Next Bounce (on the down/next button) ---- */
+@keyframes astra-auto-next-bounce {
+    0% {
+        transform: translateY(0) scale(1);
+        background: rgba(255, 255, 255, 0.06);
+        box-shadow: 0 0 0 0 rgba(255, 8, 68, 0.5);
+    }
+
+    20% {
+        transform: translateY(6px) scale(1.15);
+        background: linear-gradient(135deg, rgba(255, 8, 68, 0.5), rgba(255, 68, 102, 0.4));
+        box-shadow: 0 0 20px rgba(255, 8, 68, 0.5);
+    }
+
+    40% {
+        transform: translateY(-3px) scale(1.05);
+    }
+
+    60% {
+        transform: translateY(2px) scale(1.08);
+    }
+
+    80% {
+        transform: translateY(-1px) scale(1.02);
+    }
+
+    100% {
+        transform: translateY(0) scale(1);
+        background: rgba(255, 255, 255, 0.06);
+        box-shadow: 0 0 0 0 rgba(255, 8, 68, 0);
+    }
+}
+
+#astra-shorts-controller .astra-btn.astra-auto-next-pulse {
+    animation: astra-auto-next-bounce 0.8s cubic-bezier(0.36, 0.07, 0.19, 0.97) forwards;
+    color: #FF4466;
+}
+
+/* ---- Ripple Effect ---- */
+@keyframes astra-ripple {
+    0% {
+        transform: scale(0);
+        opacity: 0.5;
+    }
+
+    100% {
+        transform: scale(2.5);
+        opacity: 0;
+    }
+}
+
+#astra-shorts-controller .astra-ripple {
+    position: absolute;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.3);
+    animation: astra-ripple 0.5s ease-out forwards;
+    pointer-events: none;
+}
+
+#astra-shorts-controller .astra-toast {
+    position: absolute;
+    bottom: calc(100% + 8px);
+    left: 50%;
+    transform: translateX(-50%) translateY(4px);
+    max-width: 160px;
+    padding: 6px 12px;
+    border-radius: 9px;
+    background: rgba(16, 16, 16, 0.95);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    color: #f7f7f7;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.1px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s ease, transform 0.2s ease;
+    white-space: nowrap;
+}
+
+#astra-shorts-controller .astra-toast.astra-toast-visible {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+}
+
+#astra-shorts-controller.astra-a11y {
+    background: rgba(8, 8, 8, 0.94);
+    border-color: rgba(255, 255, 255, 0.28);
+}
+
+#astra-shorts-controller.astra-a11y .astra-btn {
+    width: 44px;
+    height: 44px;
+    border-radius: 14px;
+}
+
+#astra-shorts-controller.astra-a11y .astra-btn.astra-btn-primary {
+    width: 52px;
+    height: 52px;
+    border-radius: 16px;
+}
+
+#astra-shorts-controller.astra-a11y .astra-btn.astra-compact-toggle {
+    width: 40px;
+    height: 34px;
+}
+
+#astra-shorts-controller.astra-a11y .astra-btn:focus-visible,
+#astra-shorts-controller.astra-a11y .astra-speed-option:focus-visible {
+    outline: 3px solid #ffe082;
+    outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    #astra-shorts-controller,
+    #astra-shorts-controller *,
+    #astra-debug-panel {
+        animation: none !important;
+        transition-duration: 0.01ms !important;
+        transition-delay: 0ms !important;
+    }
+}
+
+@media (prefers-contrast: more) {
+    #astra-shorts-controller {
+        background: rgba(0, 0, 0, 0.96);
+        border-color: rgba(255, 255, 255, 0.45);
+    }
+
+    #astra-shorts-controller .astra-btn {
+        border: 1px solid rgba(255, 255, 255, 0.35);
+    }
+}
+
+@media (forced-colors: active) {
+    #astra-shorts-controller {
+        border: 1px solid CanvasText;
+        background: Canvas;
+    }
+
+    #astra-shorts-controller .astra-btn {
+        border: 1px solid CanvasText;
+        color: CanvasText;
+        background: Canvas;
+    }
+}
+
+/* ---- Entrance animation (slide up from bottom) ---- */
+@keyframes astra-slide-in {
+    0% {
+        opacity: 0;
+        transform: translateX(-50%) translateY(12px);
+    }
+
+    100% {
+        opacity: 1;
+        transform: translateX(-50%) translateY(0);
+    }
+}
+
+#astra-shorts-controller.astra-entering {
+    animation: astra-slide-in 0.4s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+/* ========================================
+   Sidebar & Navbar Hide/Show
+   ======================================== */
+
+/* Sidebar hide */
+html.astra-hide-sidebar #guide,
+html.astra-hide-sidebar tp-yt-app-drawer,
+html.astra-hide-sidebar #guide-button,
+html.astra-hide-sidebar ytd-mini-guide-renderer {
+    transform: translateX(-100%);
+    opacity: 0;
+    pointer-events: none;
+    transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1),
+        opacity 0.35s ease;
+}
+
+/* Expand content when sidebar is hidden */
+html.astra-hide-sidebar ytd-page-manager,
+html.astra-hide-sidebar #page-manager {
+    margin-left: 0 !important;
+    transition: margin-left 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Scale the Shorts video container using CSS custom property */
+html.astra-hide-sidebar ytd-reel-video-renderer {
+    transform: scale(var(--astra-video-scale, 1));
+    transform-origin: center center;
+    transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Restore transitions when visible */
+#guide,
+tp-yt-app-drawer,
+#guide-button,
+ytd-mini-guide-renderer {
+    transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1),
+        opacity 0.35s ease;
+}
+
+ytd-page-manager,
+#page-manager {
+    transition: margin-left 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Navbar hide */
+html.astra-hide-navbar #masthead-container,
+html.astra-hide-navbar #masthead {
+    transform: translateY(-100%);
+    opacity: 0;
+    pointer-events: none;
+    transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1),
+        opacity 0.35s ease;
+}
+
+/* Expand content when navbar is hidden */
+html.astra-hide-navbar ytd-page-manager,
+html.astra-hide-navbar #page-manager {
+    margin-top: 0 !important;
+    transition: margin-top 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+html.astra-hide-navbar #masthead-container {
+    position: fixed !important;
+}
+
+/* Restore transitions when visible */
+#masthead-container,
+#masthead {
+    transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1),
+        opacity 0.35s ease;
+}
+
+/* ---- Metapanel: move to center-left of video when sidebar hidden ---- */
+#metapanel {
+    transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+html.astra-hide-sidebar #metapanel {
+    position: fixed !important;
+    left: 16px !important;
+    bottom: 24px !important;
+    top: auto !important;
+    transform: none !important;
+    max-width: 280px !important;
+    z-index: 9999;
+}
+
+/* Force white text only in dark mode or immersive — not in light mode */
+html[dark].astra-hide-sidebar #metapanel,
+html.astra-immersive.astra-hide-sidebar #metapanel {
+    color: #fff !important;
+    text-shadow: 0 1px 4px rgba(0, 0, 0, 0.8), 0 0 12px rgba(0, 0, 0, 0.5);
+}
+
+html[dark].astra-hide-sidebar #metapanel>*,
+html[dark].astra-hide-sidebar #metapanel .title,
+html[dark].astra-hide-sidebar #metapanel .subtitle,
+html[dark].astra-hide-sidebar #metapanel #channel-name,
+html[dark].astra-hide-sidebar #metapanel #channel-name *,
+html[dark].astra-hide-sidebar #metapanel #video-title,
+html[dark].astra-hide-sidebar #metapanel .ytd-reel-player-header-renderer,
+html[dark].astra-hide-sidebar #metapanel yt-formatted-string,
+html.astra-immersive.astra-hide-sidebar #metapanel>*,
+html.astra-immersive.astra-hide-sidebar #metapanel .title,
+html.astra-immersive.astra-hide-sidebar #metapanel .subtitle,
+html.astra-immersive.astra-hide-sidebar #metapanel #channel-name,
+html.astra-immersive.astra-hide-sidebar #metapanel #channel-name *,
+html.astra-immersive.astra-hide-sidebar #metapanel #video-title,
+html.astra-immersive.astra-hide-sidebar #metapanel .ytd-reel-player-header-renderer,
+html.astra-immersive.astra-hide-sidebar #metapanel yt-formatted-string {
+    color: #fff !important;
+}
+
+/* Exclude subscribe button from the white text override */
+html.astra-hide-sidebar #metapanel #subscribe-button *,
+html.astra-hide-sidebar #metapanel [class*="subscribe"] *,
+html.astra-hide-sidebar #metapanel .yt-spec-button-shape-next * {
+    color: unset !important;
+    text-shadow: none !important;
+}
+
+/* ---- Debug diagnostics panel ---- */
+#astra-debug-panel {
+    position: fixed;
+    left: 12px;
+    bottom: 12px;
+    z-index: 2147483647;
+    display: none;
+    flex-direction: column;
+    gap: 2px;
+    max-width: 320px;
+    padding: 8px 10px;
+    border-radius: 10px;
+    font: 12px/1.35 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif;
+    color: #ffd7d7;
+    background: rgba(29, 6, 10, 0.88);
+    border: 1px solid rgba(255, 99, 132, 0.45);
+    box-shadow: 0 8px 28px rgba(0, 0, 0, 0.45);
+}
+
+#astra-debug-panel.astra-visible {
+    display: flex;
+}
+
+#astra-debug-panel strong {
+    color: #fff;
+    font-size: 12px;
+    margin-bottom: 2px;
+}
+
+/* ========================================
+   Immersive Background (blurred video mirror)
+   ======================================== */
+
+#astra-immersive-bg {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: 2;
+    object-fit: cover;
+    filter: blur(var(--astra-immersive-blur, 50px)) brightness(0.45) saturate(1.6);
+    transform: scale(1.25);
+    transform-origin: center center;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.8s ease;
+}
+
+html.astra-immersive #astra-immersive-bg {
+    opacity: 1;
+}
+
+/* Strip ALL black/dark backgrounds from YouTube containers so the canvas shows through */
+html.astra-immersive,
+html.astra-immersive body,
+html.astra-immersive ytd-app,
+html.astra-immersive #content,
+html.astra-immersive #content.ytd-app,
+html.astra-immersive ytd-page-manager,
+html.astra-immersive ytd-browse,
+html.astra-immersive ytd-shorts,
+html.astra-immersive #shorts-container,
+html.astra-immersive #shorts-inner-container,
+html.astra-immersive ytd-reel-video-renderer,
+html.astra-immersive ytd-shorts-player-renderer,
+html.astra-immersive ytd-reel-player-overlay-renderer,
+html.astra-immersive #player-container,
+html.astra-immersive #shorts-player,
+html.astra-immersive .html5-video-player,
+html.astra-immersive .html5-video-container,
+html.astra-immersive #overlay,
+html.astra-immersive #cinematics,
+html.astra-immersive #cinematics-container,
+html.astra-immersive .reel-video-in-sequence,
+html.astra-immersive .reel-video-in-sequence-thumbnail,
+html.astra-immersive ytd-player {
+    background-color: transparent !important;
+    background-image: none !important;
+    background: transparent !important;
+}
+
+/* Lift YouTube content ABOVE the canvas + vignette layer */
+html.astra-immersive ytd-app {
+    position: relative;
+    z-index: 3;
+}
+
+/* Hide action buttons (like/dislike/share) and metapanel (channel/title) */
+html.astra-immersive .action-container.style-scope.ytd-reel-player-overlay-renderer,
+html.astra-immersive #actions,
+html.astra-immersive #metapanel {
+    opacity: 0 !important;
+    pointer-events: none !important;
+    transition: opacity 0.3s ease !important;
+}
+
+/* Show them on hover for discoverability */
+html.astra-immersive ytd-reel-video-renderer:hover .action-container.style-scope.ytd-reel-player-overlay-renderer,
+html.astra-immersive ytd-reel-video-renderer:hover #actions,
+html.astra-immersive ytd-reel-video-renderer:hover #metapanel {
+    opacity: 1 !important;
+    pointer-events: auto !important;
+}
+
+/* Catch-all: any remaining dark backgrounds inside the shorts player area */
+html.astra-immersive ytd-shorts *:not(video):not(#astra-shorts-controller):not(#astra-shorts-controller *) {
+    background-color: transparent !important;
+}
+
+/* Add subtle vignette overlay when immersive mode is on */
+html.astra-immersive::after {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: 2;
+    pointer-events: none;
+    background: radial-gradient(ellipse at center,
+            transparent 40%,
+            rgba(0, 0, 0, 0.5) 100%);
+}
+
+/* ---- Subtle readable text & icons when immersive is active ---- */
+/* Ensures light-theme YouTube remains readable without harsh contrast */
+
+/* General text inside Shorts */
+html.astra-immersive ytd-shorts yt-formatted-string,
+html.astra-immersive ytd-shorts #channel-name,
+html.astra-immersive ytd-shorts #channel-name *,
+html.astra-immersive ytd-shorts #video-title,
+html.astra-immersive ytd-shorts .title,
+html.astra-immersive ytd-shorts .subtitle,
+html.astra-immersive ytd-shorts .ytd-reel-player-header-renderer,
+html.astra-immersive ytd-shorts #text,
+html.astra-immersive ytd-shorts span,
+html.astra-immersive ytd-shorts .yt-core-attributed-string {
+    color: rgba(255, 255, 255, 0.85) !important;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.4) !important;
+}
+
+/* Icons inside Shorts actions (like, dislike, share, etc.) */
+html.astra-immersive ytd-shorts yt-icon,
+html.astra-immersive ytd-shorts .yt-spec-button-shape-next--icon-button,
+html.astra-immersive ytd-shorts svg {
+    color: rgba(255, 255, 255, 0.7) !important;
+    fill: rgba(255, 255, 255, 0.7) !important;
+    filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.3));
+}
+
+/* Masthead / navbar — subtle frosted glass */
+html.astra-immersive #masthead-container,
+html.astra-immersive #masthead {
+    background: rgba(0, 0, 0, 0.3) !important;
+    backdrop-filter: blur(20px) !important;
+    -webkit-backdrop-filter: blur(20px) !important;
+}
+
+html.astra-immersive #masthead yt-icon,
+html.astra-immersive #masthead svg,
+html.astra-immersive #masthead ytd-topbar-menu-button-renderer {
+    color: rgba(255, 255, 255, 0.8) !important;
+    fill: rgba(255, 255, 255, 0.8) !important;
+}
+
+html.astra-immersive #masthead #logo-icon {
+    color: rgba(255, 255, 255, 0.85) !important;
+}
+
+/* Exclude subscribe button — keep its branded style */
+html.astra-immersive ytd-shorts #subscribe-button *,
+html.astra-immersive ytd-shorts [class*="subscribe"] .yt-spec-button-shape-next * {
+    color: unset !important;
+    text-shadow: none !important;
+    fill: unset !important;
+    filter: none !important;
+}
+
+/* ========================================
+   Progress Bar
+   ======================================== */
+
+#astra-shorts-controller .astra-progress-wrap {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 0 0 14px 14px;
+    cursor: pointer;
+    overflow: hidden;
+    transition: height 0.2s ease;
+    flex-shrink: 0;
+}
+
+#astra-shorts-controller .astra-progress-wrap:hover {
+    height: 6px;
+}
+
+#astra-shorts-controller .astra-progress-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #FF0844, #FF4466, #FF6B8A);
+    border-radius: 0 0 14px 14px;
+    transition: width 0.15s linear;
+    pointer-events: none;
+}
+
+/* (Theater mode removed — replaced by Immersive mode) */
+
+/* ========================================
+   Hide Metadata (Focus profile)
+   ======================================== */
+
+html.astra-hide-metadata .metadata-container.style-scope.ytd-reel-player-overlay-renderer,
+html.astra-hide-metadata #metapanel,
+html.astra-hide-metadata ytd-reel-player-header-renderer {
+    opacity: 0 !important;
+    pointer-events: none !important;
+    transition: opacity 0.3s ease !important;
+}

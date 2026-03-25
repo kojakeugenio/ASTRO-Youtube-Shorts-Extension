@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ASTRO Shorts Controller</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <main class="popup" role="application" aria-label="ASTRO settings panel">
+    <header class="popup-header">
+      <img src="../icons/icon128.png" alt="ASTRO" class="logo" width="36" height="36">
+      <div>
+        <h1 data-i18n="popupTitle">ASTRO</h1>
+        <p data-i18n="popupTagline">YouTube control center</p>
+      </div>
+      <span class="version">v1.1.0</span>
+    </header>
+
+    <!-- ── ANALYTICS (always visible) ── -->
+    <section class="panel" aria-labelledby="analytics-heading">
+      <h2 id="analytics-heading" class="section-label panel-label" data-i18n="sectionAnalytics">Analytics</h2>
+      <div class="stats-grid">
+        <article class="stat-card accent">
+          <span>Watched Today</span>
+          <strong id="metricToday">0</strong>
+        </article>
+        <article class="stat-card">
+          <span data-i18n="shortsWatched">Total Watched</span>
+          <strong id="metricShorts">0</strong>
+        </article>
+        <article class="stat-card">
+          <span data-i18n="avgSpeed">Avg Speed</span>
+          <strong id="metricSpeed">1.00x</strong>
+        </article>
+        <article class="stat-card">
+          <span data-i18n="sessionDuration">Session</span>
+          <strong id="metricSession">0m</strong>
+        </article>
+      </div>
+    </section>
+
+    <!-- ── PROFILES (always visible) ── -->
+    <section class="panel" aria-labelledby="profiles-heading">
+      <h2 id="profiles-heading" class="section-label panel-label" data-i18n="sectionProfiles">Profiles</h2>
+      <div class="profiles">
+        <button class="profile-btn" data-profile="normal">Normal</button>
+        <button class="profile-btn" data-profile="focus">Focus</button>
+        <button class="profile-btn" data-profile="immersive">Immersive</button>
+      </div>
+    </section>
+
+    <!-- ── CORE ── -->
+    <section class="panel collapsible open" aria-labelledby="core-heading">
+      <button class="panel-toggle" id="core-heading" aria-expanded="true">
+        <span class="section-label" data-i18n="sectionCore">Core</span>
+        <svg class="chevron" viewBox="0 0 24 24"><path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6z"/></svg>
+      </button>
+      <div class="panel-body">
+        <label class="setting-row" for="shortsControllerEnabled">
+          <div>
+            <span class="setting-title" data-i18n="shortsControllerTitle">Shorts Controller</span>
+            <span class="setting-desc" data-i18n="shortsControllerDesc">Show floating controls on supported pages</span>
+          </div>
+          <span class="toggle">
+            <input type="checkbox" id="shortsControllerEnabled" aria-label="Toggle setting">
+            <span class="toggle-track"><span class="toggle-thumb"></span></span>
+          </span>
+        </label>
+
+        <label class="setting-row" for="autoNextEnabled">
+          <div>
+            <span class="setting-title" data-i18n="autoNextTitle">Auto-Next</span>
+            <span class="setting-desc" data-i18n="autoNextDesc">Automatically open the next Short</span>
+          </div>
+          <span class="toggle">
+            <input type="checkbox" id="autoNextEnabled" aria-label="Toggle setting">
+            <span class="toggle-track"><span class="toggle-thumb"></span></span>
+          </span>
+        </label>
+
+        <label class="setting-row" for="hideSidebar">
+          <div>
+            <span class="setting-title" data-i18n="hideSidebarTitle">Hide Sidebar</span>
+            <span class="setting-desc" data-i18n="hideSidebarDesc">Reduce distractions</span>
+          </div>
+          <span class="toggle">
+            <input type="checkbox" id="hideSidebar" aria-label="Toggle setting">
+            <span class="toggle-track"><span class="toggle-thumb"></span></span>
+          </span>
+        </label>
+
+        <label class="setting-row" for="hideNavbar">
+          <div>
+            <span class="setting-title" data-i18n="hideNavbarTitle">Hide Navbar</span>
+            <span class="setting-desc" data-i18n="hideNavbarDesc">Use more vertical space</span>
+          </div>
+          <span class="toggle">
+            <input type="checkbox" id="hideNavbar" aria-label="Toggle setting">
+            <span class="toggle-track"><span class="toggle-thumb"></span></span>
+          </span>
+        </label>
+
+        <label class="setting-row" for="accessibilityMode">
+          <div>
+            <span class="setting-title">Accessibility Mode</span>
+            <span class="setting-desc">Larger controls, high contrast, reduced motion</span>
+          </div>
+          <span class="toggle">
+            <input type="checkbox" id="accessibilityMode" aria-label="Toggle setting">
+            <span class="toggle-track"><span class="toggle-thumb"></span></span>
+          </span>
+        </label>
+
+        <label class="setting-row" for="immersiveMode">
+          <div>
+            <span class="setting-title">Immersive Mode</span>
+            <span class="setting-desc">Blurred mirrored video background for a cinematic experience</span>
+          </div>
+          <span class="toggle">
+            <input type="checkbox" id="immersiveMode" aria-label="Toggle setting">
+            <span class="toggle-track"><span class="toggle-thumb"></span></span>
+          </span>
+        </label>
+      </div>
+    </section>
+
+    <!-- ── FINE TUNING ── -->
+    <section class="panel collapsible" aria-labelledby="tuning-heading">
+      <button class="panel-toggle" id="tuning-heading" aria-expanded="false">
+        <span class="section-label">Fine Tuning</span>
+        <svg class="chevron" viewBox="0 0 24 24"><path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6z"/></svg>
+      </button>
+      <div class="panel-body">
+        <div class="control-group">
+          <label for="autoNextDelayRange" class="field-label">Auto-Next Delay (seconds)</label>
+          <div class="range-row">
+            <input type="range" id="autoNextDelayRange" min="1" max="15" step="1">
+            <input type="number" id="autoNextDelayInput" min="1" max="15" step="1">
+          </div>
+        </div>
+
+        <div class="control-group">
+          <label for="skipSecondsRange" class="field-label">Skip / Rewind Seconds</label>
+          <div class="range-row">
+            <input type="range" id="skipSecondsRange" min="1" max="60" step="1">
+            <input type="number" id="skipSecondsInput" min="1" max="60" step="1">
+          </div>
+        </div>
+
+        <div class="control-group">
+          <label for="videoScaleRange" class="field-label">Video Scale (when sidebar hidden)</label>
+          <div class="range-row">
+            <input type="range" id="videoScaleRange" min="0.5" max="1.5" step="0.05">
+            <span id="videoScaleValue" class="range-value">1.00</span>
+          </div>
+        </div>
+
+        <div class="control-group">
+          <label for="immersiveBlurRange" class="field-label">Immersive Blur</label>
+          <div class="range-row">
+            <input type="range" id="immersiveBlurRange" min="10" max="100" step="5">
+            <span id="immersiveBlurValue" class="range-value">50</span>
+          </div>
+        </div>
+
+        <div class="control-group">
+          <span class="field-label">Speed Presets</span>
+          <div class="preset-row">
+            <select id="speedPreset1" aria-label="Speed preset 1"></select>
+            <select id="speedPreset2" aria-label="Speed preset 2"></select>
+            <select id="speedPreset3" aria-label="Speed preset 3"></select>
+          </div>
+        </div>
+
+        <label class="setting-row" for="resilienceMode">
+          <div>
+            <span class="setting-title">Resilience Mode</span>
+            <span class="setting-desc">Use fallback selectors when YouTube layout changes</span>
+          </div>
+          <span class="toggle">
+            <input type="checkbox" id="resilienceMode" aria-label="Toggle setting">
+            <span class="toggle-track"><span class="toggle-thumb"></span></span>
+          </span>
+        </label>
+      </div>
+    </section>
+
+
+    <!-- ── SCOPE ── -->
+    <section class="panel collapsible" aria-labelledby="scope-heading">
+      <button class="panel-toggle" id="scope-heading" aria-expanded="false">
+        <span class="section-label">Scope</span>
+        <svg class="chevron" viewBox="0 0 24 24"><path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6z"/></svg>
+      </button>
+      <div class="panel-body">
+        <span class="field-label">Where controller runs</span>
+        <div class="mode-row" role="radiogroup" aria-label="Site mode">
+          <label>
+            <input type="radio" name="siteMode" id="siteModeShorts" value="shorts">
+            <span>Shorts only</span>
+          </label>
+          <label>
+            <input type="radio" name="siteMode" id="siteModeAll" value="all">
+            <span>All YouTube videos</span>
+          </label>
+        </div>
+        <label for="channelExclusions" class="field-label">Excluded channels (one per line)</label>
+        <textarea id="channelExclusions" rows="3" placeholder="@example"></textarea>
+        <button id="saveExclusions" class="btn">Save Exclusions</button>
+      </div>
+    </section>
+
+    <!-- ── RESET ── -->
+    <section class="panel collapsible" aria-labelledby="reset-heading">
+      <button class="panel-toggle" id="reset-heading" aria-expanded="false">
+        <span class="section-label">Reset</span>
+        <svg class="chevron" viewBox="0 0 24 24"><path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6z"/></svg>
+      </button>
+      <div class="panel-body">
+        <p class="setting-desc" style="margin-bottom:8px">Reset all settings and analytics to defaults.</p>
+        <div class="btn-row">
+          <button id="resetSettings" class="btn danger">Reset Settings</button>
+          <button id="resetAnalytics" class="btn danger">Reset Analytics</button>
+        </div>
+      </div>
+    </section>
+
+    <footer class="popup-footer-wrap">
+      <span class="footer-title" data-i18n="popupFooter">ASTRO Shorts Controller</span>
+      <a href="https://www.facebook.com/snowden.presso/" target="_blank" rel="noopener noreferrer" class="dev-link">
+        <span class="made-by">Made by</span>
+        <svg class="fb-icon" viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+        Kojak Eugenio
+      </a>
+      <p class="footer-notice" data-i18n="notAffiliatedNotice">Not affiliated with YouTube or Google.</p>
+    </footer>
+  </main>
+
+  <script src="popup.js"></script>
+</body>
+</html>
